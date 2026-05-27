@@ -1,0 +1,1326 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jurisfera | Plataforma juridica interativa</title>
+  <style>
+:root {
+  --bg: #07090d;
+  --surface: #10141d;
+  --surface-2: #171d28;
+  --text: #f4f7fb;
+  --muted: #aab4c2;
+  --line: #2a3342;
+  --brand: #d7b46a;
+  --brand-2: #4fb7a8;
+  --danger: #ef6461;
+  --ok: #71d68a;
+  --radius: 8px;
+  --shadow: 0 18px 50px rgba(0, 0, 0, .28);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .22s ease, transform .22s ease;
+}
+
+body.page-ready {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.page-leaving {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(7, 9, 13, .86);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+}
+
+.nav {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(215, 180, 106, .8);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--brand);
+  background: #111722;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: var(--surface-2);
+  min-height: 40px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(215, 180, 106, .65);
+}
+
+.btn.primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #17110a;
+  font-weight: 800;
+}
+
+.btn.ghost {
+  background: transparent;
+}
+
+.btn.danger {
+  background: rgba(239, 100, 97, .12);
+  color: #ffc9c8;
+  border-color: rgba(239, 100, 97, .45);
+}
+
+.container {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.hero {
+  min-height: calc(100vh - 72px);
+  display: grid;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 9, 13, .95) 0%, rgba(7, 9, 13, .78) 48%, rgba(7, 9, 13, .38) 100%),
+    url("https://images.unsplash.com/photo-1589578527966-fdac0f44566c?auto=format&fit=crop&w=1800&q=80") center/cover;
+  filter: saturate(.9);
+}
+
+.hero .container {
+  position: relative;
+  padding: 64px 0 90px;
+}
+
+.kicker {
+  color: var(--brand);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: .14em;
+}
+
+h1 {
+  font-size: clamp(42px, 7vw, 86px);
+  line-height: .96;
+  max-width: 760px;
+  margin: 14px 0 18px;
+  letter-spacing: 0;
+}
+
+.lead {
+  color: var(--muted);
+  max-width: 650px;
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.hero-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(16, 20, 29, .9);
+  border-top: 1px solid var(--line);
+}
+
+.strip-grid {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.strip-item {
+  padding: 18px 20px;
+  border-right: 1px solid var(--line);
+}
+
+.strip-item:first-child {
+  border-left: 1px solid var(--line);
+}
+
+.strip-item strong {
+  display: block;
+  color: var(--text);
+}
+
+.strip-item span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.section {
+  padding: 70px 0;
+}
+
+.section.alt {
+  background: #0b0f16;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.section-head h2,
+.page-title h1,
+.panel h2 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 44px);
+  letter-spacing: 0;
+}
+
+.section-head p,
+.page-title p {
+  color: var(--muted);
+  max-width: 620px;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+}
+
+.grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  margin: 0 0 10px;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 34px;
+  background: rgba(16, 20, 29, .58);
+}
+
+.empty-state h3 {
+  margin: 8px 0 8px;
+  font-size: 24px;
+}
+
+.empty-state p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.case-card {
+  overflow: hidden;
+}
+
+.case-image,
+.case-detail-image,
+.media-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+  background: #0b1018;
+}
+
+.case-detail-image {
+  aspect-ratio: 21 / 9;
+}
+
+.media-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.media-gallery .case-detail-image {
+  margin-bottom: 0;
+}
+
+.media-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.media-strip .media-thumb:first-child:nth-last-child(1) {
+  grid-column: 1 / -1;
+}
+
+.media-thumb {
+  margin-bottom: 0;
+  min-height: 96px;
+}
+
+.table .media-strip {
+  width: 160px;
+  margin-bottom: 0;
+}
+
+.table .media-thumb {
+  min-height: 42px;
+  height: 42px;
+  border-radius: 6px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.ranking-row,
+.case-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ranking-row:last-child,
+.case-row:last-child {
+  border-bottom: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.page {
+  min-height: calc(100vh - 72px);
+  padding: 54px 0 76px;
+}
+
+.page-title {
+  margin-bottom: 28px;
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  background: #0b1018;
+  min-height: 44px;
+  padding: 10px 12px;
+}
+
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.checkbox {
+  display: flex;
+  gap: 10px;
+  color: var(--muted);
+  align-items: flex-start;
+  line-height: 1.45;
+}
+
+.checkbox input {
+  margin-top: 4px;
+}
+
+.notice {
+  border: 1px solid rgba(79, 183, 168, .45);
+  background: rgba(79, 183, 168, .09);
+  color: #c5fff6;
+  border-radius: 8px;
+  padding: 14px;
+  line-height: 1.5;
+}
+
+.lock-screen {
+  min-height: calc(100vh - 72px);
+  display: grid;
+  place-items: center;
+  padding: 40px 16px;
+}
+
+.lock-screen .card {
+  width: min(460px, 100%);
+}
+
+.error {
+  border: 1px solid rgba(239, 100, 97, .45);
+  background: rgba(239, 100, 97, .1);
+  color: #ffd1d0;
+}
+
+.law-list {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.law-list li {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.option {
+  border: 1px solid var(--line);
+  background: #0b1018;
+  color: var(--text);
+  padding: 14px;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.option.selected {
+  border-color: var(--brand);
+  background: rgba(215, 180, 106, .12);
+}
+
+.score {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.score .card {
+  padding: 16px;
+}
+
+.score strong {
+  display: block;
+  font-size: 28px;
+  color: var(--brand);
+}
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 20px;
+}
+
+.admin-stack {
+  display: grid;
+  gap: 20px;
+}
+
+.admin-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.form-section {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  background: rgba(11, 16, 24, .6);
+  display: grid;
+  gap: 14px;
+}
+
+.form-section h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.form-section p {
+  margin: -6px 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.side-menu {
+  display: grid;
+  gap: 8px;
+}
+
+.side-menu a {
+  color: var(--muted);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+
+.side-menu a.active,
+.side-menu a:hover {
+  color: var(--text);
+  border-color: var(--line);
+  background: var(--surface-2);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid var(--line);
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.table-thumb {
+  width: 74px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  display: block;
+}
+
+.whatsapp-ad {
+  background: #0d1715;
+  border: 1px solid rgba(79, 183, 168, .42);
+  color: #dffdf8;
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0;
+  color: var(--muted);
+  background: #080b10;
+}
+
+.footer .container {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 860px) {
+  .nav {
+    min-height: auto;
+    padding: 14px 0;
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .hero {
+    min-height: 760px;
+  }
+
+  .strip-grid,
+  .grid.cols-3,
+  .grid.cols-2,
+  .split,
+  .admin-layout,
+  .score {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-strip {
+    position: relative;
+  }
+
+  .section-head {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+</style>
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="index.html"><span class="brand-mark">J</span><span>Jurisfera</span></a>
+      <div class="nav-links">
+        <a class="active" href="index.html">Inicio</a>
+        <a href="casos.html">Casos</a>
+        <a href="ranking.html">Ranking</a>
+      </div>
+      <div class="actions">
+        <a class="btn ghost" href="login.html" data-auth-action>Login</a>
+        <a class="btn primary" href="cadastro.html">Cadastro</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="kicker">CEO Ezequiel apresenta</span>
+        <h1>Jurisfera</h1>
+        <p class="lead">Uma plataforma premium para estudar Direito por casos simulados, respostas comentadas, artigos legais, ranking e evolucao por XP.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="cadastro.html">Criar conta</a>
+          <a class="btn" href="casos.html">Explorar casos</a>
+        </div>
+      </div>
+      <div class="hero-strip">
+        <div class="strip-grid">
+          <div class="strip-item"><strong>Casos reais simulados</strong><span>Penal, Civil, Constitucional e mais</span></div>
+          <div class="strip-item"><strong>Ranking e XP</strong><span>Medalhas, niveis e conquistas</span></div>
+          <div class="strip-item"><strong>Conteudo revisado</strong><span>Casos controlados pela administracao</span></div>
+          <div class="strip-item"><strong>Educativo</strong><span>Conteudo para estudo, sem substituir advogado</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Areas do Direito</span>
+            <h2>Categorias organizadas</h2>
+          </div>
+          <p>O usuario escolhe uma area, estuda a lei, resolve a simulacao e recebe explicacao do fundamento juridico.</p>
+        </div>
+        <div class="grid cols-3" data-categories></div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="grid cols-3">
+          <article class="card">
+            <span class="tag">1</span>
+            <h3>Crie conta e aceite as diretrizes</h3>
+            <p>O acesso aos casos e liberado depois do cadastro e da confirmacao das regras de uso educativo.</p>
+          </article>
+          <article class="card">
+            <span class="tag">2</span>
+            <h3>Resolva casos interativos</h3>
+            <p>Leia a lei, analise os fatos e selecione crime, qualificadora, pena possivel e artigos aplicaveis.</p>
+          </article>
+          <article class="card">
+            <span class="tag">3</span>
+            <h3>Ganhe XP e evolua</h3>
+            <p>Acertos geram pontuacao, ranking, sequencia diaria, medalhas e niveis de estudo juridico.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="split">
+          <article class="card">
+            <span class="tag">Casos da plataforma</span>
+            <h3>Biblioteca criada pelo administrador</h3>
+            <p>A Jurisfera comeca vazia para voce publicar seus proprios casos juridicos pelo painel privado.</p>
+            <div class="hero-actions">
+              <a class="btn primary" href="casos.html">Ver biblioteca</a>
+            </div>
+          </article>
+          <aside class="card">
+            <span class="tag">Ranking</span>
+            <div data-ranking></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="card whatsapp-ad">
+          <h3>Quer criar um site profissional?</h3>
+          <p>Entre em contato com Ezequiel pelo WhatsApp: <strong>88 9 9770-4730</strong>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><span>Jurisfera | CEO Ezequiel</span><span>Conteudo educativo juridico</span></div>
+  </footer>
+  <script>
+const routes = {
+  home: "index.html",
+  login: "login.html",
+  cadastro: "cadastro.html",
+  diretrizes: "diretrizes.html",
+  casos: "casos.html",
+  penal: "penal.html",
+  constituicao: "constituicao.html",
+  perfil: "perfil.html",
+  ranking: "ranking.html",
+  painel: "painel.html",
+  admin: "admin.html"
+};
+
+const defaultCases = [];
+const oldExampleCaseIds = ["homicidio-art-121", "furto-qualificado", "liberdade-expressao"];
+
+const defaultCategories = [
+  "Direito Penal",
+  "Constituicao Federal",
+  "Processo Penal",
+  "Direito Civil",
+  "Direitos Humanos",
+  "Direito Administrativo",
+  "Leis especiais",
+  "ECA",
+  "CDC"
+];
+
+const defaultUsers = [
+  { name: "Mariana Lopes", xp: 2840, level: "Criminalista" },
+  { name: "Rafael Costa", xp: 2180, level: "Constitucionalista" },
+  { name: "Ana Beatriz", xp: 1760, level: "Estudante Juridica" }
+];
+
+function readStore(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStore(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+function safe(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function normalizeMedia(item) {
+  if (Array.isArray(item.media)) return item.media;
+  if (item.image) return [{ type: "image", src: item.image }];
+  return [];
+}
+
+function mediaFromUrl(url) {
+  const cleanUrl = url.trim();
+  const videoPattern = /\.(mp4|webm|ogg|mov)(\?.*)?$/i;
+  return {
+    type: videoPattern.test(cleanUrl) ? "video" : "image",
+    src: cleanUrl
+  };
+}
+
+function renderMediaItem(media, className = "case-image") {
+  if (!media?.src) return "";
+  if (media.type === "video") {
+    return `<video class="${className}" src="${safe(media.src)}" controls preload="metadata"></video>`;
+  }
+  return `<img class="${className}" src="${safe(media.src)}" alt="Midia do caso">`;
+}
+
+function renderMediaGallery(mediaList, compact = false) {
+  if (!mediaList.length) return "";
+  return `
+    <div class="${compact ? "media-strip" : "media-gallery"}">
+      ${mediaList.map((media) => renderMediaItem(media, compact ? "media-thumb" : "case-detail-image")).join("")}
+    </div>
+  `;
+}
+
+function seed() {
+  if (!localStorage.getItem("jurisfera_cases_empty_start")) {
+    writeStore("jurisfera_cases", []);
+    localStorage.setItem("jurisfera_cases_empty_start", "true");
+  }
+  if (!localStorage.getItem("jurisfera_cases")) writeStore("jurisfera_cases", []);
+  if (!localStorage.getItem("jurisfera_examples_removed")) {
+    const cases = readStore("jurisfera_cases", []);
+    writeStore("jurisfera_cases", cases.filter((item) => !oldExampleCaseIds.includes(item.id)));
+    localStorage.setItem("jurisfera_examples_removed", "true");
+  }
+  if (!localStorage.getItem("jurisfera_users")) writeStore("jurisfera_users", defaultUsers);
+}
+
+function currentUser() {
+  return readStore("jurisfera_session", null);
+}
+
+function isAdminUnlocked() {
+  return sessionStorage.getItem("jurisfera_admin") === "unlocked";
+}
+
+function requireAccess() {
+  const protectedPages = ["casos", "penal", "constituicao", "perfil", "ranking"];
+  const page = document.body.dataset.page;
+  if (!protectedPages.includes(page)) return;
+  const user = currentUser();
+  const accepted = localStorage.getItem("jurisfera_guidelines") === "accepted";
+  if (!user) window.location.href = routes.login;
+  if (user && !accepted) window.location.href = routes.diretrizes;
+}
+
+function requireAdminPassword() {
+  const page = document.body.dataset.page;
+  if (!["admin", "painel"].includes(page) || isAdminUnlocked()) return true;
+  const title = page === "painel" ? "Gestao de conteudo" : "Painel administrativo";
+  document.querySelector("main").innerHTML = `
+    <section class="lock-screen">
+      <form class="card form" data-admin-login>
+        <span class="kicker">Area privada</span>
+        <h1>${title}</h1>
+        <p class="muted">Digite a senha de administrador para continuar.</p>
+        <div id="admin-login-message"></div>
+        <div class="field">
+          <label>Senha do admin</label>
+          <input name="password" type="password" inputmode="numeric" autocomplete="current-password" required autofocus>
+        </div>
+        <button class="btn primary" type="submit">Entrar no painel</button>
+      </form>
+    </section>
+  `;
+  document.querySelector("[data-admin-login]").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const password = new FormData(event.currentTarget).get("password");
+    if (password === "9633") {
+      sessionStorage.setItem("jurisfera_admin", "unlocked");
+      window.location.reload();
+      return;
+    }
+    showMessage("admin-login-message", "Senha incorreta.", true);
+  });
+  return false;
+}
+
+function updateNav() {
+  const user = currentUser();
+  document.querySelectorAll("[data-user-name]").forEach((el) => {
+    el.textContent = user ? user.name : "Visitante";
+  });
+  document.querySelectorAll("[data-auth-action]").forEach((el) => {
+    if (user) {
+      el.textContent = "Sair";
+      el.href = "#";
+      el.addEventListener("click", (event) => {
+        event.preventDefault();
+        localStorage.removeItem("jurisfera_session");
+        window.location.href = routes.home;
+      });
+    }
+  });
+}
+
+function installPageTransitions() {
+  const showPage = () => {
+    document.body.classList.remove("page-leaving");
+    document.body.classList.add("page-ready");
+  };
+  requestAnimationFrame(showPage);
+  window.addEventListener("pageshow", showPage);
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href]:not([href^="#"]):not([href^="mailto:"]):not([target])');
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (!href || href.startsWith("http")) return;
+    if (link.href === window.location.href) return;
+    event.preventDefault();
+    document.body.classList.add("page-leaving");
+    setTimeout(() => {
+      window.location.href = link.href;
+    }, 180);
+  });
+}
+
+function renderCategories() {
+  const target = document.querySelector("[data-categories]");
+  if (!target) return;
+  target.innerHTML = defaultCategories.map((name) => `
+    <a class="card" href="${name === "Direito Penal" ? routes.penal : name === "Constituicao Federal" ? routes.constituicao : routes.casos}">
+      <span class="tag">Modulo juridico</span>
+      <h3>${safe(name)}</h3>
+      <p>Casos guiados, fundamentos legais, respostas comentadas e pontuacao por desempenho.</p>
+    </a>
+  `).join("");
+}
+
+function renderRanking() {
+  const users = readStore("jurisfera_users", defaultUsers)
+    .slice()
+    .sort((a, b) => b.xp - a.xp);
+  document.querySelectorAll("[data-ranking]").forEach((target) => {
+    target.innerHTML = users.map((user, index) => `
+      <div class="ranking-row">
+        <div><strong>${index + 1}. ${safe(user.name)}</strong><br><span class="muted">${safe(user.level)}</span></div>
+        <strong>${safe(user.xp)} XP</strong>
+      </div>
+    `).join("");
+  });
+}
+
+function renderCases(filter) {
+  const target = document.querySelector("[data-cases]");
+  if (!target) return;
+  const cases = readStore("jurisfera_cases", [])
+    .filter((item) => !filter || item.category === filter);
+  if (!cases.length) {
+    target.innerHTML = `
+      <article class="empty-state">
+        <span class="kicker">Sem casos publicados</span>
+        <h3>Nenhum caso foi criado ainda.</h3>
+        <p>Quando o administrador criar casos no painel privado, eles aparecem aqui automaticamente.</p>
+      </article>
+    `;
+    return;
+  }
+  target.innerHTML = cases.map((item) => `
+    <article class="card case-card">
+      ${renderMediaGallery(normalizeMedia(item), true)}
+      <span class="tag">${safe(item.category)} | ${safe(item.level)}</span>
+      <h3>${safe(item.title)}</h3>
+      <p>${safe(item.explanation)}</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="${routes.casos}?case=${item.id}">Resolver caso</a>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderCaseDetail() {
+  const target = document.querySelector("[data-case-detail]");
+  if (!target) return;
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("case");
+  const item = id ? readStore("jurisfera_cases", []).find((entry) => entry.id === id) : null;
+  if (!item) {
+    target.innerHTML = "";
+    return;
+  }
+  target.innerHTML = `
+    <div class="split">
+      <article class="card">
+        ${renderMediaGallery(normalizeMedia(item))}
+        <span class="tag">${safe(item.category)} | ${safe(item.level)}</span>
+        <h2>${safe(item.title)}</h2>
+        <p><strong>Explicacao da lei:</strong></p>
+        <p>${safe(item.law)}</p>
+        <br>
+        <p>${safe(item.explanation)}</p>
+        <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+        <p><strong>Simulacao de caso real:</strong></p>
+        <p>${safe(item.simulation)}</p>
+      </article>
+      <aside class="card">
+        <h3>Qual e a resposta correta?</h3>
+        <div class="quiz-options">
+          ${item.options.map((option, index) => `<button class="option" data-option="${index}">${safe(option)}</button>`).join("")}
+        </div>
+        <div class="hero-actions">
+          <button class="btn primary" data-check-case="${item.id}">Conferir resposta</button>
+        </div>
+        <div id="case-result"></div>
+      </aside>
+    </div>
+  `;
+  let selected = null;
+  target.querySelectorAll("[data-option]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selected = Number(button.dataset.option);
+      target.querySelectorAll("[data-option]").forEach((item) => item.classList.remove("selected"));
+      button.classList.add("selected");
+    });
+  });
+  target.querySelector("[data-check-case]").addEventListener("click", () => {
+    const result = document.getElementById("case-result");
+    if (selected === null) {
+      result.innerHTML = `<div class="notice error" style="margin-top:16px">Escolha uma alternativa antes de conferir.</div>`;
+      return;
+    }
+    const correct = selected === item.answer;
+    if (correct) addXp(50);
+    result.innerHTML = `
+      <div class="notice ${correct ? "" : "error"}" style="margin-top:16px">
+        <strong>${correct ? "Acerto perfeito. +50 XP" : "Ainda nao foi desta vez."}</strong><br>
+        ${safe(item.foundation)}<br><br>
+        <strong>Artigos aplicaveis:</strong> ${safe(item.articles)}<br>
+        <strong>Nivel:</strong> Estudante Criminalista
+      </div>
+    `;
+    renderProfile();
+    renderRanking();
+  });
+}
+
+function addXp(amount) {
+  const user = currentUser();
+  if (!user) return;
+  user.xp = (user.xp || 0) + amount;
+  user.level = user.xp >= 500 ? "Estudante Criminalista" : "Iniciante Juridico";
+  writeStore("jurisfera_session", user);
+  const users = readStore("jurisfera_users", defaultUsers);
+  const existing = users.find((item) => item.email === user.email || item.name === user.name);
+  if (existing) {
+    existing.xp = user.xp;
+    existing.level = user.level;
+  } else {
+    users.push({ name: user.name, email: user.email, xp: user.xp, level: user.level });
+  }
+  writeStore("jurisfera_users", users);
+}
+
+function registerForms() {
+  const signup = document.querySelector("[data-signup]");
+  if (signup) {
+    signup.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = new FormData(signup);
+      if (!form.get("terms")) {
+        showMessage("signup-message", "Voce precisa aceitar as diretrizes para criar a conta.", true);
+        return;
+      }
+      const user = {
+        name: form.get("name").trim(),
+        email: form.get("email").trim(),
+        password: form.get("password"),
+        xp: 0,
+        level: "Iniciante Juridico",
+        createdAt: new Date().toISOString()
+      };
+      const accounts = readStore("jurisfera_accounts", []);
+      accounts.push(user);
+      writeStore("jurisfera_accounts", accounts);
+      writeStore("jurisfera_session", user);
+      const subject = encodeURIComponent("Novo cadastro na Jurisfera");
+      const body = encodeURIComponent(`Nome: ${user.name}\nEmail: ${user.email}\nData: ${new Date().toLocaleString("pt-BR")}`);
+      showMessage("signup-message", `Conta criada e salva. Aviso preparado para aleatorioconta600@gmail.com.`, false, `mailto:aleatorioconta600@gmail.com?subject=${subject}&body=${body}`);
+      setTimeout(() => window.location.href = routes.diretrizes, 1800);
+    });
+  }
+
+  const login = document.querySelector("[data-login]");
+  if (login) {
+    login.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = new FormData(login);
+      const accounts = readStore("jurisfera_accounts", []);
+      const user = accounts.find((item) => item.email === form.get("email"));
+      if (!user) {
+        showMessage("login-message", "Conta nao encontrada. Crie uma conta para acessar a plataforma.", true);
+        return;
+      }
+      writeStore("jurisfera_session", user);
+      window.location.href = localStorage.getItem("jurisfera_guidelines") === "accepted" ? routes.casos : routes.diretrizes;
+    });
+  }
+
+  const guidelines = document.querySelector("[data-guidelines]");
+  if (guidelines) {
+    guidelines.addEventListener("submit", (event) => {
+      event.preventDefault();
+      localStorage.setItem("jurisfera_guidelines", "accepted");
+      window.location.href = routes.casos;
+    });
+  }
+}
+
+function showMessage(id, message, isError = false, link = "") {
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.className = `notice ${isError ? "error" : ""}`;
+  target.innerHTML = `${safe(message)}${link ? ` <a href="${safe(link)}">Abrir e-mail.</a>` : ""}`;
+}
+
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener("load", () => resolve(reader.result));
+    reader.addEventListener("error", reject);
+    reader.readAsDataURL(file);
+  });
+}
+
+async function filesToMedia(files) {
+  const media = [];
+  for (const file of files) {
+    const src = await fileToDataUrl(file);
+    media.push({
+      type: file.type.startsWith("video/") ? "video" : "image",
+      src
+    });
+  }
+  return media;
+}
+
+function renderProfile() {
+  const target = document.querySelector("[data-profile]");
+  if (!target) return;
+  const user = currentUser() || { name: "Visitante", email: "-", xp: 0, level: "Sem nivel" };
+  target.innerHTML = `
+    <div class="score">
+      <div class="card"><span class="muted">XP</span><strong>${user.xp || 0}</strong></div>
+      <div class="card"><span class="muted">Nivel</span><strong style="font-size:22px">${user.level || "Iniciante"}</strong></div>
+      <div class="card"><span class="muted">Sequencia</span><strong>1 dia</strong></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>${safe(user.name)}</h3>
+      <p>${safe(user.email)}</p>
+    </div>
+  `;
+}
+
+function renderAdmin() {
+  if (["admin", "painel"].includes(document.body.dataset.page) && !isAdminUnlocked()) return;
+  const casesTarget = document.querySelector("[data-admin-cases]");
+  const usersTarget = document.querySelector("[data-admin-users]");
+  const cases = readStore("jurisfera_cases", []);
+  const accounts = readStore("jurisfera_accounts", []);
+  document.querySelectorAll("[data-admin-case-count]").forEach((el) => {
+    el.textContent = cases.length;
+  });
+  document.querySelectorAll("[data-admin-user-count]").forEach((el) => {
+    el.textContent = accounts.length;
+  });
+  if (casesTarget) {
+    casesTarget.innerHTML = cases.map((item) => `
+      <tr>
+        <td>${renderMediaGallery(normalizeMedia(item).slice(0, 4), true) || `<span class="muted">Sem midia</span>`}</td>
+        <td>${safe(item.title)}</td>
+        <td>${safe(item.category)}</td>
+        <td>${safe(item.level)}</td>
+        <td><button class="btn danger" data-delete-case="${item.id}">Apagar</button></td>
+      </tr>
+    `).join("") || `<tr><td colspan="5" class="muted">Nenhum caso criado ainda.</td></tr>`;
+    casesTarget.querySelectorAll("[data-delete-case]").forEach((button) => {
+      button.addEventListener("click", () => {
+        writeStore("jurisfera_cases", cases.filter((item) => item.id !== button.dataset.deleteCase));
+        renderAdmin();
+        renderCases();
+      });
+    });
+  }
+  if (usersTarget) {
+    usersTarget.innerHTML = accounts.map((item) => `
+      <tr><td>${safe(item.name)}</td><td>${safe(item.email)}</td><td>${safe(item.level || "Iniciante")}</td><td>${safe(item.xp || 0)} XP</td></tr>
+    `).join("") || `<tr><td colspan="4" class="muted">Nenhum cadastro local ainda.</td></tr>`;
+  }
+  const form = document.querySelector("[data-case-form]");
+  if (form) {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const cases = readStore("jurisfera_cases", []);
+      const uploadedMedia = data.getAll("mediaFiles").filter((file) => file && file.size);
+      const mediaUrls = (data.get("mediaUrls") || "")
+        .split(/\r?\n/)
+        .map((url) => url.trim())
+        .filter(Boolean)
+        .map(mediaFromUrl);
+      const media = [...await filesToMedia(uploadedMedia), ...mediaUrls];
+      if (!media.length) {
+        showMessage("admin-message", "Coloque pelo menos uma foto ou video para publicar o caso.", true);
+        return;
+      }
+      cases.push({
+        id: data.get("title").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""),
+        title: data.get("title"),
+        image: media[0]?.src || "",
+        media,
+        category: data.get("category"),
+        level: data.get("level"),
+        law: data.get("law"),
+        explanation: data.get("explanation"),
+        simulation: data.get("simulation"),
+        options: [data.get("optionA"), data.get("optionB"), data.get("optionC"), data.get("optionD")],
+        answer: Number(data.get("answer")),
+        articles: data.get("articles"),
+        foundation: data.get("foundation")
+      });
+      writeStore("jurisfera_cases", cases);
+      form.reset();
+      showMessage("admin-message", "Caso criado. Ele ja aparece automaticamente nas areas publicas.");
+      renderAdmin();
+    });
+  }
+}
+
+seed();
+requireAccess();
+const adminAllowed = requireAdminPassword();
+updateNav();
+installPageTransitions();
+if (adminAllowed) {
+  renderCategories();
+  renderRanking();
+  renderCases(document.body.dataset.filter);
+  renderCaseDetail();
+  registerForms();
+  renderProfile();
+  renderAdmin();
+}
+
+</script>
+</body>
+</html>
+
+
